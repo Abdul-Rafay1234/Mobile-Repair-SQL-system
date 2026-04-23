@@ -1,0 +1,190 @@
+CREATE TABLE Supplier (
+    SupplierID INT PRIMARY KEY,
+    SupplierName VARCHAR2(100),
+    ContactPerson VARCHAR2(100),
+    Phone VARCHAR2(20),
+    Email VARCHAR2(100),
+    Address VARCHAR2(200)
+);
+----------------------------------------------------
+-- DROP TABLES IN CORRECT FK ORDER
+----------------------------------------------------
+DROP TABLE RepairDetails;
+DROP TABLE RepairOrder;
+DROP TABLE TechnicianSpecialization;
+DROP TABLE Technician;
+DROP TABLE Customer;
+DROP TABLE Parts;
+DROP TABLE Supplier;
+
+
+----------------------------------------------------
+-- 1. SUPPLIER TABLE
+----------------------------------------------------
+CREATE TABLE Supplier (
+    SupplierID INT PRIMARY KEY,
+    SupplierName VARCHAR2(100),
+    ContactPerson VARCHAR2(100),
+    Phone VARCHAR2(20),
+    Email VARCHAR2(100),
+    Address VARCHAR2(200)
+);
+
+INSERT INTO Supplier VALUES
+(20, 'NextGen Components', 'Adnan Khalid', '03001122110', 'adnan@nextgen.com', 'Sialkot');
+INSERT INTO Supplier VALUES
+(21, 'MobilePro Traders', 'Zara Shah', '03002233220', 'zara@mobilepro.com', 'Lahore');
+INSERT INTO Supplier VALUES
+(22, 'Elite Spare Parts', 'Michael Lee', '03003344330', 'michael@eliteparts.com', 'Islamabad');
+INSERT INTO Supplier VALUES
+(23, 'RepairTech Suppliers', 'Hammad Rafi', '03004455440', 'hammad@repairtech.com', 'Quetta');
+INSERT INTO Supplier VALUES
+(24, 'FutureTech Imports', 'Sana Junaid', '03005566550', 'sana@futuretech.com', 'Karachi');
+
+
+----------------------------------------------------
+-- 2. PARTS TABLE
+----------------------------------------------------
+CREATE TABLE Parts (
+    PartID INT PRIMARY KEY,
+    PartName VARCHAR2(100),
+    Brand VARCHAR2(50),
+    Model VARCHAR2(50),
+    PurchasePrice DECIMAL(10,2),
+    SellingPrice DECIMAL(10,2),
+    QuantityInStock INT,
+    SupplierID INT,
+    FOREIGN KEY (SupplierID) REFERENCES Supplier(SupplierID)
+);
+
+INSERT INTO Parts VALUES
+(401, 'Touch Screen', 'Vivo', 'V21', 6000, 7800, 14, 20);
+INSERT INTO Parts VALUES
+(402, 'Back Glass', 'Samsung', 'A32', 1200, 1800, 32, 21);
+INSERT INTO Parts VALUES
+(403, 'Motherboard', 'Oppo', 'F19', 8500, 11000, 5, 22);
+INSERT INTO Parts VALUES
+(404, 'USB Charging Port', 'Realme', '8 Pro', 450, 850, 40, 23);
+INSERT INTO Parts VALUES
+(405, 'Front Speaker', 'Apple', 'iPhone 8', 900, 1500, 20, 24);
+
+
+----------------------------------------------------
+-- 3. CUSTOMER TABLE
+----------------------------------------------------
+CREATE TABLE Customer (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR2(100),
+    Phone VARCHAR2(20),
+    Email VARCHAR2(100)
+);
+
+INSERT INTO Customer VALUES
+(31, 'Nouman Raza', '03009876541', 'nouman@gmail.com');
+INSERT INTO Customer VALUES
+(32, 'Mahnoor Tariq', '03008765412', 'mahnoor@yahoo.com');
+INSERT INTO Customer VALUES
+(33, 'Jibran Ali', '03007654323', 'jibran@hotmail.com');
+INSERT INTO Customer VALUES
+(34, 'Hafsa Saleem', '03006543234', 'hafsa@gmail.com');
+INSERT INTO Customer VALUES
+(35, 'Ayan Iqbal', '03005432145', 'ayan@outlook.com');
+
+
+----------------------------------------------------
+-- 4. TECHNICIAN TABLE
+----------------------------------------------------
+CREATE TABLE Technician (
+    TechnicianID INT PRIMARY KEY,
+    TechnicianName VARCHAR2(100),
+    Phone VARCHAR2(20)
+);
+
+INSERT INTO Technician VALUES
+(31, 'Umer Farooq', '03001234001');
+INSERT INTO Technician VALUES
+(32, 'Zeeshan Tariq', '03001234002');
+INSERT INTO Technician VALUES
+(33, 'Adeel Murtaza', '03001234003');
+INSERT INTO Technician VALUES
+(34, 'Ayesha Rauf', '03001234004');
+INSERT INTO Technician VALUES
+(35, 'Kashif Noman', '03001234005');
+
+
+----------------------------------------------------
+-- 5. TECHNICIAN SPECIALIZATION TABLE
+----------------------------------------------------
+CREATE TABLE TechnicianSpecialization (
+    TechSpecID INT PRIMARY KEY,
+    TechnicianID INT,
+    Specialization VARCHAR2(100),
+    FOREIGN KEY (TechnicianID) REFERENCES Technician(TechnicianID)
+);
+
+INSERT INTO TechnicianSpecialization VALUES
+(31, 31, 'Android Screen Repair');
+INSERT INTO TechnicianSpecialization VALUES
+(32, 32, 'Battery Replacement');
+INSERT INTO TechnicianSpecialization VALUES
+(33, 33, 'Mic Repair and Micro-soldering');
+INSERT INTO TechnicianSpecialization VALUES
+(34, 34, 'Software Fixing and OS Updates');
+INSERT INTO TechnicianSpecialization VALUES
+(35, 35, 'Apple Device Logic Board Repair');
+
+
+----------------------------------------------------
+-- 6. REPAIR ORDER TABLE
+----------------------------------------------------
+CREATE TABLE RepairOrder (
+    RepairID INT PRIMARY KEY,
+    CustomerID INT,
+    TechnicianID INT,
+    RepairDate DATE,
+    Status VARCHAR2(50),
+    FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID),
+    FOREIGN KEY (TechnicianID) REFERENCES Technician(TechnicianID)
+);
+
+INSERT INTO RepairOrder VALUES
+(4001, 31, 31, DATE '2025-04-05', 'Completed');
+INSERT INTO RepairOrder VALUES
+(4002, 32, 33, DATE '2025-04-07', 'In Progress');
+INSERT INTO RepairOrder VALUES
+(4003, 33, 32, DATE '2025-04-10', 'Pending');
+INSERT INTO RepairOrder VALUES
+(4004, 35, 35, DATE '2025-04-12', 'Completed');
+INSERT INTO RepairOrder VALUES
+(4005, 34, 34, DATE '2025-04-14', 'In Progress');
+
+
+----------------------------------------------------
+-- 7. REPAIR DETAILS TABLE
+----------------------------------------------------
+CREATE TABLE RepairDetails (
+    RepairID INT,
+    PartID INT,
+    QuantityUsed INT,
+    PRIMARY KEY (RepairID, PartID),
+    FOREIGN KEY (RepairID) REFERENCES RepairOrder(RepairID),
+    FOREIGN KEY (PartID) REFERENCES Parts(PartID)
+);
+
+INSERT INTO RepairDetails VALUES
+(4001, 401, 1);
+INSERT INTO RepairDetails VALUES
+(4002, 404, 2);
+INSERT INTO RepairDetails VALUES
+(4003, 402, 1);
+INSERT INTO RepairDetails VALUES
+(4004, 405, 1);
+INSERT INTO RepairDetails VALUES
+(4005, 403, 1);
+
+SELECT * FROM Supplier;
+SELECT * FROM Parts;
+SELECT * FROM Customer;
+SELECT * FROM Technician;
+SELECT * FROM RepairOrder;
+SELECT * FROM RepairDetails;
