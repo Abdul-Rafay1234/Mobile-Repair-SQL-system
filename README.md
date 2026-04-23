@@ -52,4 +52,5 @@ All table screenshots are included in this repository:
 
 
 ## Author
-Student Database Project – Mobile Repair System
+A.Rafay– Mobile Repair System Database
+
